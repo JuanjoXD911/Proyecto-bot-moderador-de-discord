@@ -42,4 +42,4 @@ intents.members = True
 #activa los intents que configuramos en la pagina de devs, esto para que el bot lea los canales.
 
 client = Cliente(intents=intents)
-client.run('TOKEN DEL BOT (no la pusimos para evitar cambios externos si alguien usa las credenciales) ')
+client.run('TOKEN DEL BOT (no lo colocamos para evitar cambios externos si alguien usa las credenciales) ')
