@@ -1,0 +1,45 @@
+Este es el codigo del proyecto, va a ir actualizandose conforme añadamos mas cosas. 
+
+
+import discord
+
+class Cliente(discord.Client):
+    async def on_ready(self):
+        print(f'Accediste como {self.user}!')
+
+    async def on_message(self, message):
+        print(f'Mensaje de {message.author}: {message.content}') #Pone los mensajes que se envian en el server en la terminal.
+
+
+#Lo de abajo son los eventos, cosas que sucede cuando el bot detecta algo en el server (alguien uniendose, saliendose, escribiendo un mensaje especifico).
+
+    async def on_message(self, message): #define la funcion que se ejecuta cuando se recibe un mensaje
+        if message.author == self.user:
+            return  #evita que el bot se responda a sí mismo
+
+        contenido = message.content.lower() #esto sirve para que el bot detecte el mensaje sin importar si esta en mayusculas o minusculas.
+        palabras_reglas = ['reglas', 'regla', 'normas', 'norma']
+
+        if any(palabra in contenido for palabra in palabras_reglas): #busca si alguna palabra esta en el mensaje, si es asi, envia el mensaje de las reglas.
+            await message.channel.send(f'Hola {message.author.mention}! Las reglas están en el canal <#1575684553282953226>')
+
+    async def on_reaction_add(self, reaction, user):
+        await reaction.message.channel.send(f'{user.mention} reaccionó a un mensaje!') #espera al que el usuario reaccione para enviar el mensaje.
+
+    async def on_member_join(self, member):
+        channel = member.guild.system_channel
+        if channel is not None:
+            await channel.send(f'Bienvenido {member.mention} al server!') #cuando un usuario se una al server, el bot le dara la bienvenida.
+
+    async def on_member_remove(self, member):
+        channel = member.guild.system_channel
+        if channel is not None:
+            await channel.send(f'Adiós {member.display_name}, esperamos volverte a ver pronto!') #cuando un usuario se salga del server, el bot le dira adios en el canal de sistema.
+
+intents = discord.Intents.default()
+intents.message_content = True
+intents.members = True
+#activa los intents que configuramos en la pagina de devs, esto para que el bot lea los canales.
+
+client = Cliente(intents=intents)
+client.run('TOKEN DEL BOT (no la pusimos para evitar cambios externos si alguien usa las credenciales) ')
